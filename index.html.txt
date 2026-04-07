@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sithum Store – Iphone Mods & FreeFire Bots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--nb:#00d4ff;--np:#a855f7;--ng:#00ff88;--nk:#ff006e;
+--bg:#07070c;--bg2:#0e0e16;--card:#111119;--card2:#16161f;
+--t1:#eaeaef;--t2:#7a7a95;--bd:#1a1a28;
+--gb:0 0 20px rgba(0,212,255,.25);--gp:0 0 20px rgba(168,85,247,.25);--gg:0 0 20px rgba(0,255,136,.25)
+}
+html{scroll-behavior:smooth}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--np);border-radius:4px}
+h1,h2,h3,h4,h5,h6{font-family:'Orbitron',sans-serif;letter-spacing:.02em}
+a{text-decoration:none;color:inherit}
+img{display:block}
+
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(18px);background:rgba(7,7,12,.75);border-bottom:1px solid rgba(168,85,247,.12);transition:.3s}
+.navbar.scrolled{padding:10px 28px;background:rgba(7,7,12,.95);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.logo{font-family:'Orbitron',sans-serif;font-size:1.35rem;font-weight:900;background:linear-gradient(135deg,var(--nb),var(--np));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:10px}
+.logo i{font-size:1.5rem;-webkit-text-fill-color:var(--np);filter:drop-shadow(0 0 6px rgba(168,85,247,.6))}
+.nav-c{display:flex;align-items:center;gap:26px}
+.nav-c a{font-size:.92rem;font-weight:600;color:var(--t2);transition:.3s;position:relative}
+.nav-c a:hover{color:var(--nb)}
+.nav-c a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--nb);transition:width .3s;box-shadow:var(--gb)}
+.nav-c a:hover::after{width:100%}
+.nav-r{display:flex;gap:10px;align-items:center}
+.bn{padding:7px 18px;border-radius:8px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.88rem;border:none;cursor:pointer;transition:.3s}
+.bn-o{background:0 0;border:1px solid var(--np);color:var(--np)}
+.bn-o:hover{background:var(--np);color:#fff;box-shadow:var(--gp)}
+.bn-f{background:linear-gradient(135deg,var(--np),var(--nb));color:#fff}
+.bn-f:hover{box-shadow:var(--gp);transform:translateY(-1px)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.ham span{width:22px;height:2px;background:var(--np);transition:.3s;border-radius:2px}
+.ham.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.ham.on span:nth-child(2){opacity:0}
+.ham.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mm{display:none;position:fixed;inset:0;background:rgba(7,7,12,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:22px;backdrop-filter:blur(20px)}
+.mm.on{display:flex}
+.mm a{font-family:'Orbitron',sans-serif;font-size:1.1rem;color:var(--t2);transition:.3s}
+.mm a:hover{color:var(--nb);text-shadow:var(--gb)}
+.mm .bn{font-size:.95rem;padding:12px 30px}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:100px 24px 60px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.2) saturate(1.4)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,12,.5) 0%,rgba(7,7,12,.3) 50%,var(--bg) 100%)}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;pointer-events:none;z-index:1}
+.hero-orb.o1{width:400px;height:400px;background:var(--np);top:-100px;right:-100px;animation:orb-f 8s ease-in-out infinite}
+.hero-orb.o2{width:300px;height:300px;background:var(--nb);bottom:-50px;left:-80px;animation:orb-f 10s ease-in-out infinite reverse}
+.hero-orb.o3{width:200px;height:200px;background:var(--ng);top:40%;left:50%;animation:orb-f 6s ease-in-out infinite 2s}
+@keyframes orb-f{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+.particles{position:absolute;inset:0;z-index:1;overflow:hidden}
+.ptc{position:absolute;width:2px;height:2px;border-radius:50%;animation:ptc-up linear infinite;opacity:0}
+@keyframes ptc-up{0%{opacity:0;transform:translateY(100vh) scale(0)}10%{opacity:.8}90%{opacity:.8}100%{opacity:0;transform:translateY(-10vh) scale(1)}}
+.hero-ct{position:relative;z-index:2;text-align:center;max-width:820px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:50px;border:1px solid rgba(168,85,247,.35);background:rgba(168,85,247,.08);color:var(--np);font-weight:600;font-size:.82rem;margin-bottom:24px;animation:tag-g 2.5s ease-in-out infinite}
+@keyframes tag-g{0%,100%{box-shadow:0 0 5px rgba(168,85,247,.15)}50%{box-shadow:0 0 25px rgba(168,85,247,.35)}}
+.hero-t{font-size:clamp(1.9rem,5.5vw,3.6rem);font-weight:900;line-height:1.08;margin-bottom:18px}
+.hero-t .gr{background:linear-gradient(135deg,var(--nb),var(--np),var(--ng));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;animation:shimmer 3s ease-in-out infinite}
+@keyframes shimmer{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
+.hero-sub{font-size:clamp(1rem,2.2vw,1.2rem);color:var(--t2);max-width:560px;margin:0 auto 36px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.bp{padding:14px 34px;border-radius:12px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.9rem;border:none;cursor:pointer;background:linear-gradient(135deg,var(--np),var(--nb));color:#fff;transition:.3s;box-shadow:0 0 25px rgba(168,85,247,.25);display:inline-flex;align-items:center;gap:8px}
+.bp:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(168,85,247,.45)}
+.bs{padding:14px 34px;border-radius:12px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.9rem;border:1px solid var(--ng);cursor:pointer;background:0 0;color:var(--ng);transition:.3s;display:inline-flex;align-items:center;gap:8px}
+.bs:hover{background:var(--ng);color:var(--bg);box-shadow:var(--gg);transform:translateY(-3px)}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:50px;flex-wrap:wrap}
+.st-n{font-family:'Orbitron',sans-serif;font-size:1.7rem;font-weight:800;color:var(--nb)}
+.st-l{font-size:.82rem;color:var(--t2);margin-top:2px}
+
+.sec{padding:80px 24px;max-width:1200px;margin:0 auto}
+.sh{text-align:center;margin-bottom:52px}
+.stag{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:50px;border:1px solid rgba(0,212,255,.25);background:rgba(0,212,255,.06);color:var(--nb);font-weight:600;font-size:.78rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em}
+.stit{font-size:clamp(1.4rem,3.5vw,2.3rem);font-weight:800;margin-bottom:10px}
+.sdsc{color:var(--t2);max-width:480px;margin:0 auto;font-size:1rem}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.pcard{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;transition:.4s;position:relative}
+.pcard:hover{transform:translateY(-8px);border-color:rgba(168,85,247,.35);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(168,85,247,.12)}
+.pbadge{position:absolute;top:14px;right:14px;padding:4px 11px;border-radius:20px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;z-index:2;backdrop-filter:blur(8px)}
+.pbadge.instant{background:rgba(0,255,136,.12);color:var(--ng);border:1px solid rgba(0,255,136,.25)}
+.pbadge.hot{background:rgba(255,0,110,.12);color:var(--nk);border:1px solid rgba(255,0,110,.25)}
+.pimgw{overflow:hidden;position:relative;height:220px}
+.pimgw img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pcard:hover .pimgw img{transform:scale(1.08)}
+.pimgw::after{content:'';position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(to top,var(--card),transparent)}
+.pinfo{padding:18px 20px 20px}
+.pcat{font-size:.72rem;color:var(--np);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.pname{font-family:'Orbitron',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:8px;line-height:1.3}
+.pdsc{font-size:.88rem;color:var(--t2);margin-bottom:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pprice{font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:800;color:var(--ng)}
+.pprice small{font-size:.72rem;color:var(--t2);font-weight:400;margin-left:4px}
+.pprice .unit{font-size:.7rem;color:var(--t2);font-weight:400}
+.bbuy{padding:9px 20px;border-radius:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.88rem;border:none;cursor:pointer;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;transition:.3s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.bbuy:hover{box-shadow:0 0 25px rgba(37,211,102,.4);transform:translateY(-2px)}
+
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.fcard{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:30px 22px;text-align:center;transition:.4s;position:relative;overflow:hidden}
+.fcard::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:50%;height:2px;border-radius:2px;transition:.4s}
+.fcard:nth-child(1)::before{background:var(--nb);box-shadow:var(--gb)}
+.fcard:nth-child(2)::before{background:var(--ng);box-shadow:var(--gg)}
+.fcard:nth-child(3)::before{background:var(--np);box-shadow:var(--gp)}
+.fcard:nth-child(4)::before{background:var(--nk);box-shadow:0 0 20px rgba(255,0,110,.25)}
+.fcard:hover::before{width:100%}
+.fcard:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.25)}
+.fico{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.5rem}
+.fcard:nth-child(1) .fico{background:rgba(0,212,255,.08);color:var(--nb)}
+.fcard:nth-child(2) .fico{background:rgba(0,255,136,.08);color:var(--ng)}
+.fcard:nth-child(3) .fico{background:rgba(168,85,247,.08);color:var(--np)}
+.fcard:nth-child(4) .fico{background:rgba(255,0,110,.08);color:var(--nk)}
+.ftit{font-family:'Orbitron',sans-serif;font-size:.88rem;font-weight:700;margin-bottom:8px}
+.fdsc{font-size:.88rem;color:var(--t2);line-height:1.5}
+
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.aimg{position:relative;border-radius:18px;overflow:hidden}
+.aimg img{width:100%;height:380px;object-fit:cover;border-radius:18px}
+.aimg::after{content:'';position:absolute;inset:0;border-radius:18px;border:1px solid rgba(168,85,247,.25);pointer-events:none}
+.aimg-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:280px;height:280px;background:radial-gradient(circle,rgba(168,85,247,.18),transparent);filter:blur(60px);pointer-events:none}
+.atxt h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:18px}
+.atxt h2 span{color:var(--np)}
+.atxt p{color:var(--t2);margin-bottom:14px;font-size:1rem;line-height:1.8}
+.astats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.astat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;text-align:center}
+.astat-n{font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:800;color:var(--nb)}
+.astat-l{font-size:.78rem;color:var(--t2)}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.tcard{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:26px;transition:.4s;position:relative}
+.tcard:hover{border-color:rgba(0,212,255,.25);transform:translateY(-4px)}
+.tstars{color:#fbbf24;font-size:.85rem;margin-bottom:10px;display:flex;gap:3px}
+.ttxt{font-size:.95rem;color:var(--t2);line-height:1.7;margin-bottom:18px;font-style:italic}
+.tauth{display:flex;align-items:center;gap:10px}
+.tav{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--np)}
+.taname{font-weight:700;font-size:.9rem}
+.tarole{font-size:.78rem;color:var(--t2)}
+.tcard::before{content:'\201C';position:absolute;top:10px;right:18px;font-size:3.5rem;font-family:Georgia,serif;color:rgba(168,85,247,.1);line-height:1}
+
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.cinfo{display:flex;flex-direction:column;gap:18px}
+.citem{display:flex;align-items:center;gap:14px;padding:18px;background:var(--card);border:1px solid var(--bd);border-radius:12px;transition:.3s}
+.citem:hover{border-color:rgba(0,255,136,.35);transform:translateX(5px)}
+.cico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+.cico.wa{background:rgba(37,211,102,.12);color:#25d366}
+.citem h4{font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;margin-bottom:2px}
+.citem p{font-size:.88rem;color:var(--t2)}
+.cform{display:flex;flex-direction:column;gap:14px}
+.fg{position:relative}
+.fg input,.fg textarea{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--t1);font-family:'Rajdhani',sans-serif;font-size:1rem;transition:.3s;outline:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--np);box-shadow:0 0 15px rgba(168,85,247,.12)}
+.fg textarea{resize:vertical;min-height:110px}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--t2)}
+.bsub{padding:13px;border-radius:12px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.88rem;border:none;cursor:pointer;background:linear-gradient(135deg,var(--np),var(--nb));color:#fff;transition:.3s;width:100%}
+.bsub:hover{box-shadow:var(--gp);transform:translateY(-2px)}
+
+.footer{border-top:1px solid var(--bd);padding:44px 24px 20px;background:rgba(7,7,12,.9)}
+.footer-in{max-width:1200px;margin:0 auto}
+.footer-g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.footer-b p{color:var(--t2);font-size:.88rem;line-height:1.7;max-width:280px;margin-top:10px}
+.footer-c h4{font-family:'Orbitron',sans-serif;font-size:.75rem;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--nb)}
+.footer-c a{display:block;color:var(--t2);font-size:.88rem;margin-bottom:9px;transition:.3s}
+.footer-c a:hover{color:var(--np);transform:translateX(3px)}
+.fsoc{display:flex;gap:10px;margin-top:14px}
+.fsoc a{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--bd);color:var(--t2);font-size:.95rem;transition:.3s}
+.fsoc a:hover{border-color:var(--np);color:var(--np);box-shadow:var(--gp);transform:translateY(-3px)}
+.footer-bot{text-align:center;padding-top:20px;border-top:1px solid var(--bd);color:var(--t2);font-size:.82rem}
+
+.fwa{position:fixed;bottom:22px;right:22px;z-index:998;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.7rem;box-shadow:0 4px 24px rgba(37,211,102,.4);transition:.3s;cursor:pointer}
+.fwa:hover{transform:scale(1.12);box-shadow:0 6px 32px rgba(37,211,102,.6)}
+
+.mo{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px}
+.mo.on{display:flex}
+.md{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:36px;max-width:420px;width:100%;position:relative;animation:md-in .3s ease}
+@keyframes md-in{from{opacity:0;transform:scale(.92) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mx{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:0 0;color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:.3s}
+.mx:hover{border-color:var(--nk);color:var(--nk)}
+.md h2{font-size:1.3rem;margin-bottom:6px;text-align:center}
+.md .msub{text-align:center;color:var(--t2);font-size:.88rem;margin-bottom:24px}
+.md .fg{margin-bottom:12px}
+.md .bsub{margin-top:6px}
+.msw{text-align:center;margin-top:14px;font-size:.88rem;color:var(--t2)}
+.msw a{color:var(--nb);cursor:pointer;font-weight:700}
+.msw a:hover{text-decoration:underline}
+
+.tc{position:fixed;top:76px;right:20px;z-index:3000;display:flex;flex-direction:column;gap:10px}
+.toast{padding:12px 20px;border-radius:12px;background:var(--card);border:1px solid var(--bd);color:var(--t1);font-weight:600;font-size:.88rem;display:flex;align-items:center;gap:10px;animation:t-in .4s ease,t-out .4s ease 2.6s forwards;box-shadow:0 10px 40px rgba(0,0,0,.5);max-width:360px}
+.toast.ok{border-color:rgba(0,255,136,.35)}
+.toast.ok i{color:var(--ng)}
+.toast.err{border-color:rgba(255,0,110,.35)}
+.toast.err i{color:var(--nk)}
+@keyframes t-in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes t-out{to{opacity:0;transform:translateX(40px)}}
+
+.trk-sec{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:36px;max-width:580px;margin:0 auto}
+.trk-row{display:flex;gap:12px;margin-bottom:22px}
+.trk-row input{flex:1;padding:13px 16px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--t1);font-family:'Rajdhani',sans-serif;font-size:1rem;outline:none;transition:.3s}
+.trk-row input:focus{border-color:var(--nb);box-shadow:0 0 15px rgba(0,212,255,.12)}
+.trk-res{display:none}
+.trk-res.on{display:block}
+.trk-steps{position:relative;padding-left:30px}
+.trk-s{position:relative;padding-bottom:26px;padding-left:26px;border-left:2px solid var(--bd)}
+.trk-s:last-child{padding-bottom:0;border-left-color:transparent}
+.trk-s::before{content:'';position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--bd);border:2px solid var(--card)}
+.trk-s.done::before{background:var(--ng);box-shadow:var(--gg)}
+.trk-s.now::before{background:var(--nb);box-shadow:var(--gb);animation:s-pulse 1.5s infinite}
+@keyframes s-pulse{0%,100%{box-shadow:0 0 5px rgba(0,212,255,.25)}50%{box-shadow:0 0 22px rgba(0,212,255,.55)}}
+.trk-s-l{font-weight:700;font-size:.92rem;margin-bottom:1px}
+.trk-s-t{font-size:.78rem;color:var(--t2)}
+.trk-s.done .trk-s-l{color:var(--ng)}
+.trk-s.now .trk-s-l{color:var(--nb)}
+
+.adm{display:none;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:36px;max-width:880px;margin:0 auto}
+.adm.on{display:block}
+.adm-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px}
+.adm-h h2{font-size:1.2rem}
+.ba-p{padding:9px 18px;border-radius:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.82rem;border:none;cursor:pointer;background:linear-gradient(135deg,var(--ng),#059669);color:#fff;transition:.3s;display:flex;align-items:center;gap:6px}
+.ba-p:hover{box-shadow:var(--gg);transform:translateY(-2px)}
+.atbl{width:100%;border-collapse:collapse}
+.atbl th,.atbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--bd);font-size:.88rem}
+.atbl th{font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.05em}
+.atbl td{color:var(--t1)}
+.atbl tr:hover td{background:rgba(168,85,247,.04)}
+.sbadge{padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700}
+.sb-on{background:rgba(0,255,136,.1);color:var(--ng)}
+.sb-off{background:rgba(255,0,110,.1);color:var(--nk)}
+.bi{width:30px;height:30px;border-radius:8px;border:1px solid var(--bd);background:0 0;color:var(--t2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:.3s;font-size:.78rem}
+.bi:hover{border-color:var(--nk);color:var(--nk)}
+.af{display:none;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:22px;margin-bottom:22px}
+.af.on{display:block}
+.af .fg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.af .fg input,.af .fg textarea{padding:11px 13px}
+
+.wa-big{display:flex;align-items:center;gap:20px;padding:28px 32px;background:rgba(37,211,102,.06);border:1px solid rgba(37,211,102,.2);border-radius:16px;transition:.4s;cursor:pointer;text-decoration:none}
+.wa-big:hover{background:rgba(37,211,102,.1);border-color:rgba(37,211,102,.4);transform:translateY(-4px);box-shadow:0 10px 40px rgba(37,211,102,.15)}
+.wa-big-icon{width:64px;height:64px;border-radius:16px;background:rgba(37,211,102,.12);display:flex;align-items:center;justify-content:center;font-size:2rem;color:#25d366;flex-shrink:0}
+.wa-big-text h4{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:#25d366;margin-bottom:4px}
+.wa-big-text p{color:var(--t2);font-size:.95rem}
+.wa-big-text .wa-num{font-size:1.15rem;font-weight:700;color:var(--t1);font-family:'Orbitron',sans-serif}
+.wa-big-arrow{margin-left:auto;font-size:1.4rem;color:#25d366;transition:.3s}
+.wa-big:hover .wa-big-arrow{transform:translateX(4px)}
+
+@media(max-width:768px){
+.nav-c,.nav-r{display:none}
+.ham{display:flex}
+.agrid,.cgrid{grid-template-columns:1fr}
+.footer-g{grid-template-columns:1fr 1fr;gap:22px}
+.hero-stats{gap:18px}
+.trk-row{flex-direction:column}
+.atbl{font-size:.78rem}
+.atbl th,.atbl td{padding:8px}
+.af .fg2{grid-template-columns:1fr}
+.wa-big{padding:20px 22px}
+.wa-big-icon{width:50px;height:50px;font-size:1.5rem}
+.wa-big-arrow{display:none}
+}
+@media(max-width:480px){
+.footer-g{grid-template-columns:1fr}
+.pgrid,.fgrid,.tgrid{grid-template-columns:1fr}
+.hero-btns{flex-direction:column;align-items:center}
+.bp,.bs{width:100%;max-width:260px;justify-content:center}
+}
+
+.rv{opacity:0;transform:translateY(36px);transition:.8s cubic-bezier(.16,1,.3,1)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="#" class="logo"><i class="fas fa-bolt"></i> Sithum Store</a>
+  <div class="nav-c">
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#track">Track Order</a>
+  </div>
+  <div class="nav-r" id="navRight">
+    <button class="bn bn-o" onclick="openM('login')">Login</button>
+    <button class="bn bn-f" onclick="openM('signup')">Sign Up</button>
+  </div>
+  <div class="ham" id="ham" onclick="togMob()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mm" id="mm">
+  <a href="#home" onclick="togMob()">Home</a>
+  <a href="#products" onclick="togMob()">Products</a>
+  <a href="#features" onclick="togMob()">Features</a>
+  <a href="#about" onclick="togMob()">About</a>
+  <a href="#contact" onclick="togMob()">Contact</a>
+  <a href="#track" onclick="togMob()">Track Order</a>
+  <button class="bn bn-o" onclick="togMob();openM('login')">Login</button>
+  <button class="bn bn-f" onclick="togMob();openM('signup')">Sign Up</button>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://picsum.photos/seed/freefire-dark-neon-gaming-2024/1920/1080.jpg" alt="Gaming Background">
+  </div>
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-orb o3"></div>
+  <div class="particles" id="ptc"></div>
+  <div class="hero-ct">
+    <div class="hero-tag"><i class="fas fa-fire"></i> #1 Trusted Gaming Mods Store in Sri Lanka</div>
+    <h1 class="hero-t">Sithum Store -<span class="gr">Iphone Mods & FreeFire Bots</span></h1>
+    <p class="hero-sub">Unlock powerful mods and boost your gaming experience instantly. Trusted by thousands of Sri Lankan gamers.</p>
+    <div class="hero-btns">
+      <a href="#products" class="bp"><i class="fas fa-shopping-cart"></i> Shop Now</a>
+      <a href="https://wa.me/94764518347" target="_blank" class="bs"><i class="fab fa-whatsapp"></i> Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="st"><div class="st-n" data-count="5200">0</div><div class="st-l">Happy Customers</div></div>
+      <div class="st"><div class="st-n" data-count="150">0</div><div class="st-l">Products Delivered</div></div>
+      <div class="st"><div class="st-n" data-count="99">0</div><div class="st-l">% Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="products">
+  <div class="sh rv">
+    <div class="stag"><i class="fas fa-gamepad"></i> Our Products</div>
+    <h2 class="stit">Premium Gaming Mods</h2>
+    <p class="sdsc">Hand-picked mods and tools to dominate your games</p>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<section class="sec" id="features">
+  <div class="sh rv">
+    <div class="stag"><i class="fas fa-star"></i> Why Choose Us</div>
+    <h2 class="stit">Built for Gamers</h2>
+    <p class="sdsc">Everything you need for the ultimate gaming experience</p>
+  </div>
+  <div class="fgrid">
+    <div class="fcard rv rd1"><div class="fico"><i class="fas fa-bolt"></i></div><div class="ftit">Instant Delivery</div><div class="fdsc">Get your mods delivered seconds after payment. No waiting, pure gaming.</div></div>
+    <div class="fcard rv rd2"><div class="fico"><i class="fas fa-shield-halved"></i></div><div class="ftit">Safe & Secure</div><div class="fdsc">All mods tested for safety. Your account and data stay protected.</div></div>
+    <div class="fcard rv rd3"><div class="fico"><i class="fas fa-headset"></i></div><div class="ftit">24/7 Support</div><div class="fdsc">Our team is always online via WhatsApp to help you with any issue.</div></div>
+    <div class="fcard rv rd4"><div class="fico"><i class="fas fa-tags"></i></div><div class="ftit">Affordable Prices</div><div class="fdsc">Premium quality at the lowest rates. Best value for Sri Lankan gamers.</div></div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="agrid">
+    <div class="aimg rv">
+      <img src="https://picsum.photos/seed/gaming-setup-rgb-dark-2024/600/400.jpg" alt="About Sithum Store">
+      <div class="aimg-glow"></div>
+    </div>
+    <div class="atxt rv rd2">
+      <div class="stag"><i class="fas fa-info-circle"></i> About Us</div>
+      <h2>Who We <span>Are</span></h2>
+      <p>Sithum Store is a trusted online platform providing premium mods, tools, and gaming services to help gamers level up faster and easier.</p>
+      <p>Founded with a passion for gaming, we've helped thousands of Sri Lankan players unlock their full potential with safe, reliable, and instant digital products.</p>
+      <div class="astats">
+        <div class="astat"><div class="astat-n">2+</div><div class="astat-l">Years Active</div></div>
+        <div class="astat"><div class="astat-n">5K+</div><div class="astat-l">Customers</div></div>
+        <div class="astat"><div class="astat-n">10+</div><div class="astat-l">Products</div></div>
+        <div class="astat"><div class="astat-n">4.9★</div><div class="astat-l">Rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="testimonials">
+  <div class="sh rv">
+    <div class="stag"><i class="fas fa-quote-right"></i> Reviews</div>
+    <h2 class="stit">What Gamers Say</h2>
+    <p class="sdsc">Real feedback from our awesome community</p>
+  </div>
+  <div class="tgrid">
+    <div class="tcard rv rd1">
+      <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="ttxt">Best mods I've ever used! The Lightroom mod for iPhone is absolutely insane. Everything works perfectly and delivery was super fast.</p>
+      <div class="tauth"><img src="https://picsum.photos/seed/sl-gamer-1/100/100.jpg" class="tav" alt=""><div><div class="taname">Ravindu Perera</div><div class="tarole">Free Fire Player</div></div></div>
+    </div>
+    <div class="tcard rv rd2">
+      <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="ttxt">Fast delivery and trusted seller! I was skeptical at first but Sithum Store proved me wrong. The CapCut mod is next level.</p>
+      <div class="tauth"><img src="https://picsum.photos/seed/sl-gamer-2/100/100.jpg" class="tav" alt=""><div><div class="taname">Kasun Madusanka</div><div class="tarole">Content Creator</div></div></div>
+    </div>
+    <div class="tcard rv rd3">
+      <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="ttxt">Highly recommended for gamers! The Free Fire Glory Bot works like magic. Support team responds immediately on WhatsApp.</p>
+      <div class="tauth"><img src="https://picsum.photos/seed/sl-gamer-3/100/100.jpg" class="tav" alt=""><div><div class="taname">Tharindu Jayasinghe</div><div class="tarole">Pro Gamer</div></div></div>
+    </div>
+    <div class="tcard rv rd4">
+      <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+      <p class="ttxt">Got 10,000 likes on my Free Fire profile! Super cheap and delivery was instant. Best store in Sri Lanka for gaming mods.</p>
+      <div class="tauth"><img src="https://picsum.photos/seed/sl-gamer-4/100/100.jpg" class="tav" alt=""><div><div class="taname">Dinesh Fernando</div><div class="tarole">Mobile Gamer</div></div></div>
+    </div>
+    <div class="tcard rv rd4">
+      <div class="tstars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      <p class="ttxt">I've bought from many stores but Sithum Store is the most reliable. Prices are very affordable for LKR payments.</p>
+      <div class="tauth"><img src="https://picsum.photos/seed/sl-gamer-5/100/100.jpg" class="tav" alt=""><div><div class="taname">Sachini Ruwanthi</div><div class="tarole">iPhone User</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="sh rv">
+    <div class="stag"><i class="fas fa-envelope"></i> Get In Touch</div>
+    <h2 class="stit">Contact Us</h2>
+    <p class="sdsc">Chat with us directly on WhatsApp</p>
+  </div>
+  <div class="cgrid">
+    <div class="cinfo rv">
+      <a href="https://wa.me/94764518347" target="_blank" class="wa-big">
+        <div class="wa-big-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="wa-big-text">
+          <h4>Chat on WhatsApp</h4>
+          <p>We reply within minutes — 24/7 available</p>
+          <div class="wa-num">+94 76 451 8347</div>
+        </div>
+        <div class="wa-big-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <div class="citem" style="border-color:rgba(0,255,136,.15);background:rgba(0,255,136,.03)">
+        <div class="cico wa"><i class="fas fa-clock"></i></div>
+        <div><h4>Response Time</h4><p>Usually within 1-5 minutes</p></div>
+      </div>
+      <div class="citem" style="border-color:rgba(0,255,136,.15);background:rgba(0,255,136,.03)">
+        <div class="cico wa"><i class="fas fa-calendar-check"></i></div>
+        <div><h4>Available</h4><p>7 days a week — 24 hours</p></div>
+      </div>
+    </div>
+    <form class="cform rv rd2" onsubmit="handleContact(event)">
+      <div class="fg"><input type="text" id="cName" placeholder="Your Name" required></div>
+      <div class="fg"><textarea id="cMsg" placeholder="Your Message..." required></textarea></div>
+      <button type="submit" class="bsub"><i class="fas fa-paper-plane"></i>&nbsp; Send Message via WhatsApp</button>
+      <p style="text-align:center;color:var(--t2);font-size:.82rem;margin-top:6px"><i class="fab fa-whatsapp" style="color:#25d366"></i> This will open WhatsApp with your message</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="track">
+  <div class="sh rv">
+    <div class="stag"><i class="fas fa-search-location"></i> Tracking</div>
+    <h2 class="stit">Track Your Order</h2>
+    <p class="sdsc">Enter your order ID to check delivery status</p>
+  </div>
+  <div class="trk-sec rv">
+    <div class="trk-row">
+      <input type="text" id="trkIn" placeholder="Enter Order ID (e.g: Sithum-12345)">
+      <button class="bp" onclick="trackOrder()" style="padding:13px 22px;white-space:nowrap;font-size:.85rem"><i class="fas fa-search"></i>&nbsp; Track</button>
+    </div>
+    <div class="trk-res" id="trkRes">
+      <div class="trk-steps">
+        <div class="trk-s done"><div class="trk-s-l">Order Placed</div><div class="trk-s-t">Just now</div></div>
+        <div class="trk-s done"><div class="trk-s-l">Payment Confirmed</div><div class="trk-s-t">1 min ago</div></div>
+        <div class="trk-s now"><div class="trk-s-l">Preparing Your Mod</div><div class="trk-s-t">Processing...</div></div>
+        <div class="trk-s"><div class="trk-s-l">Delivered</div><div class="trk-s-t">Pending</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="admSec" style="display:none">
+  <div class="adm on" id="admPanel">
+    <div class="adm-h">
+      <h2><i class="fas fa-cog"></i>&nbsp; Admin Dashboard</h2>
+      <div style="display:flex;gap:8px">
+        <button class="ba-p" onclick="togAF()"><i class="fas fa-plus"></i> Add Product</button>
+        <button class="bn bn-o" onclick="logoutAdm()" style="font-size:.78rem;padding:9px 14px">Logout</button>
+      </div>
+    </div>
+    <div class="af" id="afForm">
+      <div class="fg2">
+        <div class="fg"><input type="text" id="apN" placeholder="Product Name"></div>
+        <div class="fg"><input type="text" id="apC" placeholder="Category (iPhone / Free Fire)"></div>
+        <div class="fg"><input type="text" id="apP" placeholder="Price (e.g: LKR 800)"></div>
+        <div class="fg"><input type="text" id="apO" placeholder="Old Price (optional)"></div>
+        <div class="fg"><input type="text" id="apI" placeholder="Image URL (or leave empty)"></div>
+        <div class="fg"><input type="text" id="apB" placeholder="Badge (Instant / Hot)"></div>
+      </div>
+      <div class="fg" style="margin-top:10px"><textarea id="apD" placeholder="Short Description"></textarea></div>
+      <button class="bsub" onclick="addProd()" style="margin-top:10px"><i class="fas fa-save"></i>&nbsp; Save Product</button>
+    </div>
+    <table class="atbl">
+      <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="admTb"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-g">
+      <div class="footer-b">
+        <div class="logo"><i class="fas fa-bolt"></i> Sithum Store</div>
+        <p>Your trusted source for premium iPhone mods, Free Fire bots, and digital gaming services in Sri Lanka.</p>
+        <div class="fsoc">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-c">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="footer-c">
+        <h4>Support</h4>
+        <a href="https://wa.me/94764518347" target="_blank">WhatsApp Chat</a>
+        <a href="#track">Track Order</a>
+        <a href="#">FAQ</a>
+        <a href="#">Refund Policy</a>
+      </div>
+      <div class="footer-c">
+        <h4>Legal</h4>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bot">© 2026 Sithum Store. All rights reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/94764518347" target="_blank" class="fwa" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<div class="mo" id="loginM">
+  <div class="md">
+    <button class="mx" onclick="closeM('login')"><i class="fas fa-times"></i></button>
+    <h2>Welcome Back</h2>
+    <p class="msub">Login to your Sithum Store account</p>
+    <form onsubmit="doLogin(event)">
+      <div class="fg"><input type="email" id="lE" placeholder="Email Address" required></div>
+      <div class="fg"><input type="password" id="lP" placeholder="Password" required></div>
+      <button type="submit" class="bsub"><i class="fas fa-sign-in-alt"></i>&nbsp; Login</button>
+    </form>
+    <div class="msw">Don't have an account? <a onclick="closeM('login');openM('signup')">Sign Up</a></div>
+    <div class="msw" style="margin-top:6px;font-size:.78rem"><a onclick="closeM('login');openM('admL')">Admin Access</a></div>
+  </div>
+</div>
+
+<div class="mo" id="signupM">
+  <div class="md">
+    <button class="mx" onclick="closeM('signup')"><i class="fas fa-times"></i></button>
+    <h2>Create Account</h2>
+    <p class="msub">Join Sithum Store today</p>
+    <form onsubmit="doSignup(event)">
+      <div class="fg"><input type="text" id="sN" placeholder="Full Name" required></div>
+      <div class="fg"><input type="email" id="sE" placeholder="Email Address" required></div>
+      <div class="fg"><input type="password" id="sP" placeholder="Password (min 6 chars)" required minlength="6"></div>
+      <button type="submit" class="bsub"><i class="fas fa-user-plus"></i>&nbsp; Create Account</button>
+    </form>
+    <div class="msw">Already have an account? <a onclick="closeM('signup');openM('login')">Login</a></div>
+  </div>
+</div>
+
+<div class="mo" id="admLM">
+  <div class="md">
+    <button class="mx" onclick="closeM('admL')"><i class="fas fa-times"></i></button>
+    <h2><i class="fas fa-shield-halved" style="color:var(--np)"></i> Admin Login</h2>
+    <p class="msub">Enter admin credentials to continue</p>
+    <form onsubmit="doAdmLogin(event)">
+      <div class="fg"><input type="text" id="aU" placeholder="Admin Username" required></div>
+      <div class="fg"><input type="password" id="aP" placeholder="Admin Password" required></div>
+      <button type="submit" class="bsub" style="background:linear-gradient(135deg,var(--nk),var(--np))"><i class="fas fa-lock-open"></i>&nbsp; Access Dashboard</button>
+    </form>
+    <div class="msw"><a onclick="closeM('admL');openM('login')">Back to User Login</a></div>
+    <p style="text-align:center;margin-top:10px;font-size:.72rem;color:var(--t2)">Default: admin / admin123</p>
+  </div>
+</div>
+
+<div class="tc" id="tc"></div>
+
+<script>
+const WA='94764518347';
+
+let prods=[
+  {id:1,name:"iPhone Lightroom Mod",cat:"iPhone",desc:"Unlock all premium Lightroom features on iPhone. Includes all presets, filters, and advanced editing tools completely free.",price:"LKR 800",oldPrice:"LKR 2,500",img:"https://i.postimg.cc/VvZj5mfW/Chat-GPT-Image-Apr-8-2026-01-38-52-AM.png",badge:"Instant"},
+  {id:2,name:"iPhone CapCut Mod",cat:"iPhone",desc:"Premium CapCut mod with all effects, transitions, and templates unlocked. No watermark, all pro features free forever.",price:"LKR 800",oldPrice:"LKR 2,000",img:"https://i.postimg.cc/Cxhgw0Bn/Chat-GPT-Image-Apr-8-2026-01-33-43-AM.png",badge:"Instant"},
+  {id:3,name:"Free Fire Glory Bot",cat:"Free Fire",desc:"Boost your glory points instantly with our safe and undetected Glory Bot. Rank up faster than ever before.",price:"LKR 1,200",oldPrice:"LKR 3,000",img:"https://i.postimg.cc/RV3Sj4H2/freefire-glory-bots.png",badge:"Hot"},
+  {id:4,name:"Free Fire Likes Bot",cat:"Free Fire",desc:"Get thousands of likes on your Free Fire profile instantly. Stand out and build your gaming reputation fast.",price:"LKR 1.50",oldPrice:"",img:"https://i.postimg.cc/QCFDGJHT/freefire-like-bots.png",badge:"Instant",unit:"per like"}
+];
+
+function renderProds(){
+  const g=document.getElementById('pgrid');
+  g.innerHTML=prods.map((p,i)=>{
+    const ph=p.unit?`<span class="pprice">${p.price} <span class="unit">${p.unit}</span></span>`:`<span class="pprice">${p.price}${p.oldPrice?'<small>'+p.oldPrice+'</small>':''}</span>`;
+    return`<div class="pcard rv rd${(i%4)+1}"><div class="pimgw"><img src="${p.img}" alt="${p.name}" loading="lazy"><span class="pbadge ${p.badge.toLowerCase()==='hot'?'hot':'instant'}">${p.badge==='Hot'?'🔥':'⚡'} ${p.badge}</span></div><div class="pinfo"><div class="pcat">${p.cat}</div><div class="pname">${p.name}</div><div class="pdsc">${p.desc}</div><div class="pfoot">${ph}<button class="bbuy" onclick="buyProd('${p.name.replace(/'/g,"\\'")}')"><i class="fab fa-whatsapp"></i> Buy Now</button></div></div></div>`}).join('');
+  observeRv();
+}
+
+function renderAdmTb(){
+  document.getElementById('admTb').innerHTML=prods.map(p=>`<tr><td style="font-weight:600">${p.name}</td><td>${p.cat}</td><td style="color:var(--ng);font-weight:700">${p.price}${p.unit?' / '+p.unit:''}</td><td><span class="sbadge sb-on">Active</span></td><td><button class="bi" onclick="delProd(${p.id})" title="Delete"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+}
+
+function buyProd(name){
+  const msg=encodeURIComponent('Hi Sithum Store! 🛒\n\nI want to buy:\n📌 '+name+'\n\nPlease give me more details.');
+  window.open('https://wa.me/'+WA+'?text='+msg,'_blank');
+}
+
+function togAF(){document.getElementById('afForm').classList.toggle('on')}
+function addProd(){
+  const n=document.getElementById('apN').value.trim(),c=document.getElementById('apC').value.trim(),
+  p=document.getElementById('apP').value.trim(),o=document.getElementById('apO').value.trim(),
+  im=document.getElementById('apI').value.trim(),b=document.getElementById('apB').value.trim()||'Instant',
+  d=document.getElementById('apD').value.trim();
+  if(!n||!p){toast('Name and Price required','err');return}
+  prods.push({id:Date.now(),name:n,cat:c||'General',desc:d||'Premium gaming mod.',price:p,oldPrice:o,img:im||'https://picsum.photos/seed/'+n.replace(/\s/g,'-')+'/600/400.jpg',badge:b});
+  renderProds();renderAdmTb();togAF();
+  ['apN','apC','apP','apO','apI','apB','apD'].forEach(id=>document.getElementById(id).value='');
+  toast('Product added!','ok');
+}
+function delProd(id){prods=prods.filter(p=>p.id!==id);renderProds();renderAdmTb();toast('Product deleted','ok')}
+function doAdmLogin(e){
+  e.preventDefault();
+  if(document.getElementById('aU').value==='admin'&&document.getElementById('aP').value==='admin123'){
+    closeM('admL');document.getElementById('admSec').style.display='block';renderAdmTb();
+    document.getElementById('admSec').scrollIntoView({behavior:'smooth'});toast('Welcome, Admin!','ok');
+  }else toast('Invalid admin credentials','err');
+}
+function logoutAdm(){document.getElementById('admSec').style.display='none';toast('Admin logged out','ok')}
+
+function doLogin(e){
+  e.preventDefault();const em=document.getElementById('lE').value,pw=document.getElementById('lP').value;
+  const users=JSON.parse(localStorage.getItem('ss_users')||'[]');
+  const u=users.find(x=>x.email===em&&x.password===pw);
+  if(u){localStorage.setItem('ss_cur',JSON.stringify({name:u.name,email:u.email}));closeM('login');toast('Welcome back, '+u.name+'!','ok');updateNav(u.name)}
+  else toast('Invalid email or password','err');
+}
+function doSignup(e){
+  e.preventDefault();const n=document.getElementById('sN').value,em=document.getElementById('sE').value,pw=document.getElementById('sP').value;
+  let users=JSON.parse(localStorage.getItem('ss_users')||'[]');
+  if(users.find(x=>x.email===em)){toast('Email already registered','err');return}
+  users.push({name:n,email:em,password:pw});localStorage.setItem('ss_users',JSON.stringify(users));
+  localStorage.setItem('ss_cur',JSON.stringify({name:n,email:em}));closeM('signup');toast('Account created! Welcome, '+n+'!','ok');updateNav(n);
+}
+function updateNav(n){
+  document.getElementById('navRight').innerHTML=`<span style="color:var(--nb);font-weight:700;font-size:.88rem"><i class="fas fa-user-circle"></i> ${n}</span><button class="bn bn-o" onclick="doLogout()" style="font-size:.78rem;padding:7px 12px">Logout</button>`;
+}
+function doLogout(){localStorage.removeItem('ss_cur');location.reload()}
+
+function trackOrder(){
+  const v=document.getElementById('trkIn').value.trim();
+  if(!v){toast('Please enter an Order ID','err');return}
+  document.getElementById('trkRes').classList.add('on');toast('Order found! Showing status.','ok');
+}
+
+function handleContact(e){
+  e.preventDefault();
+  const name=document.getElementById('cName').value.trim();
+  const msg=document.getElementById('cMsg').value.trim();
+  const text=encodeURIComponent('Hi Sithum Store, I am '+name+'.\n\n'+msg);
+  window.open('https://wa.me/'+WA+'?text='+text,'_blank');
+  toast('Opening WhatsApp...','ok');
+  e.target.reset();
+}
+
+function openM(t){document.getElementById(t+'M').classList.add('on');document.body.style.overflow='hidden'}
+function closeM(t){document.getElementById(t+'M').classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.mo').forEach(el=>{el.addEventListener('click',e=>{if(e.target===el){el.classList.remove('on');document.body.style.overflow=''}})});
+
+function toast(msg,type='ok'){
+  const c=document.getElementById('tc'),t=document.createElement('div');
+  t.className='toast '+type;t.innerHTML=`<i class="fas fa-${type==='ok'?'check-circle':'exclamation-circle'}"></i> ${msg}`;
+  c.appendChild(t);setTimeout(()=>t.remove(),3200);
+}
+
+function togMob(){document.getElementById('ham').classList.toggle('on');document.getElementById('mm').classList.toggle('on')}
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)});
+
+function mkPtc(){
+  const c=document.getElementById('ptc'),cols=['var(--nb)','var(--np)','var(--ng)'];
+  for(let i=0;i<45;i++){const p=document.createElement('div');p.className='ptc';p.style.left=Math.random()*100+'%';
+  p.style.background=cols[Math.floor(Math.random()*3)];p.style.animationDuration=(4+Math.random()*7)+'s';
+  p.style.animationDelay=Math.random()*6+'s';const s=2+Math.random()*3;p.style.width=p.style.height=s+'px';c.appendChild(p)}
+}
+
+function observeRv(){
+  const o=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('vis')})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.rv:not(.vis)').forEach(el=>o.observe(el));
+}
+
+function animCnt(){
+  const o=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const el=en.target,tg=parseInt(el.dataset.count);let c=0;
+  const st=Math.ceil(tg/55);const tm=setInterval(()=>{c+=st;if(c>=tg){c=tg;clearInterval(tm)}el.textContent=c.toLocaleString()+(tg===99?'%':'+')},30);o.unobserve(el)}})},{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(el=>o.observe(el));
+}
+
+function chkLogin(){const c=JSON.parse(localStorage.getItem('ss_cur')||'null');if(c)updateNav(c.name)}
+
+document.addEventListener('DOMContentLoaded',()=>{mkPtc();renderProds();observeRv();animCnt();chkLogin()});
+</script>
+</body>
+</html>
